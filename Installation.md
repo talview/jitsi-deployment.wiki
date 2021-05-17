@@ -16,7 +16,7 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 
 
 ## Setup Sequence
-1. Initialize a new/existing cluster (2x8 cores ) should be more than sufficient for dev) . Resource limits in production overlay is currently actually for dev (change 2000m -> 8000m for  prod)
+1. Initialize a new/existing cluster (2x8 cores should be more than sufficient for dev) . Resource limits in production overlay is currently actually for dev (change 2000m -> 8000m for  prod)
 2. The nodes need to be labeled with topology zone [1] with setup multi-zone clusters [2], Annotating nodes with actual separate regions are not required , DO does not allow setting this, Simply labeling the node with region topology key works
 
 ```shell
