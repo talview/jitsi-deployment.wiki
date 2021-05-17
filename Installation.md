@@ -1,4 +1,4 @@
-# Installation  
+
 Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs/architecture/architecture.md) 
 
 ## Upstream diffs
