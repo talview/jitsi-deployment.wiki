@@ -36,6 +36,9 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 1. Currently UDP workflow is setup this way, TCP setup patches require update from version `4548-1` to `5142-1` to setup `JVB_TCP_HARVESTER_DISABLED` correctly
 2. `DOCKER_HOST_ADDRESS` doesn't work as status.hostIP will give the private IP address of the node usually depending on the provider setup may need to be set manually to public IP of `LoadBalancer`
 3. Mixed traffic routing is available in alpha behind a flag from 1.20+ [kubernetes#1435](https://github.com/kubernetes/enhancements/issues/1435)
+4. Setting up behind NAT the same svc endpoint need not be used for both UDP/TCP. Limitation for one type of protocol is only in `LoadBalancer` service. NodePorts can use fixed public IP for Azure LB configured for Egress with `AKS` for UDP TCP can be either that or a separate IP
+5. Azure has IP prefix Support now [5]. Single Range can be used for easier firewall management for customers.
+ 
 
 ***
 
@@ -44,3 +47,4 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 1. https://kubernetes.io/docs/reference/labels-annotations-taints/#topologykubernetesiozone
 2. https://docs.microsoft.com/en-us/azure/aks/availability-zones
 4. `kustomize build . | kubectl apply -f -`  Dump the build output and review all resources before doing applying, if the config is not understood fully shouldn't be used.
+5. https://docs.microsoft.com/en-us/azure/virtual-network/public-ip-address-prefix#why-create-a-public-ip-address-prefix
