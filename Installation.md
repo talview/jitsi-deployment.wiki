@@ -26,9 +26,9 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 3. Generate passwords using `gen-passwords.sh` - [#1ce624a](https://github.com/talview/jitsi-deployment/commit/1ce624a)
 4. Run `secrets.sh .env production`
 5. Setup the base ingress/ routing / logging/ monitoring controlling panes . There are some limitations for `linkerd` working with `DecoratorContoller`, keep any sidecar config to minimum .
-7. Setup `base/ops/metacontroller` using `kustomize` [8], `MetaController` add-on is automatically installed as part of the `kustomize` build ( project uses `GCP/metacontroller:0.4.0` current mainline is `metacontroller/metacontroller:1.5.8` ) use from project only
-8. Setup `overlays/production` using `kustomize` [8]
-9. Setup `base/ops/loadbalancer` using `kustomize` [8]
+7. Setup `base/ops/metacontroller` using `kustomize` [3], `MetaController` add-on is automatically installed as part of the `kustomize` build ( project uses `GCP/metacontroller:0.4.0` current mainline is `metacontroller/metacontroller:1.5.8` ) use from project only
+8. Setup `overlays/production` using `kustomize` [3]
+9. Setup `base/ops/loadbalancer` using `kustomize` [3]
 10. The final setup should include services for each JVB with `NodePorts` generated automatically by `metacontroller`
 11. Route traffic via the ingress to `haproxy` svc. 
 
@@ -37,7 +37,7 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 2. `DOCKER_HOST_ADDRESS` doesn't work as status.hostIP will give the private IP address of the node usually depending on the provider setup may need to be set manually to public IP of `LoadBalancer`
 3. Mixed traffic routing is available in alpha behind a flag from 1.20+ [kubernetes#1435](https://github.com/kubernetes/enhancements/issues/1435)
 4. Setting up behind NAT the same svc endpoint need not be used for both UDP/TCP. Limitation for one type of protocol is only in `LoadBalancer` service. NodePorts can use fixed public IP for Azure LB configured for Egress with `AKS` for UDP TCP can be either that or a separate IP
-5. Azure has IP prefix Support now [5]. Single Range can be used for easier firewall management for customers.
+5. Azure has IP prefix Support now [4]. Single Range can be used for easier firewall management for customers.
  
 
 ***
@@ -46,5 +46,5 @@ Base [Architecture](https://github.com/talview/jitsi-deployment/blob/master/docs
 ## References 
 1. https://kubernetes.io/docs/reference/labels-annotations-taints/#topologykubernetesiozone
 2. https://docs.microsoft.com/en-us/azure/aks/availability-zones
-4. `kustomize build . | kubectl apply -f -`  Dump the build output and review all resources before doing applying, if the config is not understood fully shouldn't be used.
-5. https://docs.microsoft.com/en-us/azure/virtual-network/public-ip-address-prefix#why-create-a-public-ip-address-prefix
+3. `kustomize build . | kubectl apply -f -`  Dump the build output and review all resources before doing applying, if the config is not understood fully shouldn't be used.
+4. https://docs.microsoft.com/en-us/azure/virtual-network/public-ip-address-prefix#why-create-a-public-ip-address-prefix
